@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Opinion Essay Bingo — Opposing View Method</title>
+<style>
+  :root{
+    --blue:#3b5bff;
+    --blue-2:#5b7bff;
+    --purple:#7b3bff;
+    --purple-2:#a56bff;
+    --yellow:#ffd93b;
+    --yellow-2:#ffe97a;
+    --bg1:#eef1ff;
+    --bg2:#f6efff;
+    --ink:#1b1b3a;
+    --ink-soft:#4a4a7a;
+    --card:#ffffff;
+    --shadow: 0 10px 30px rgba(59,91,255,.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);min-height:100vh;}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px;}
+  header{
+    text-align:center;margin-bottom:18px;
+  }
+  .badge{
+    display:inline-block;padding:6px 14px;border-radius:999px;
+    background:linear-gradient(90deg,var(--blue),var(--purple));
+    color:#fff;font-weight:700;letter-spacing:.5px;font-size:13px;
+    box-shadow:var(--shadow);
+  }
+  h1{
+    font-size:clamp(26px,4vw,42px);
+    margin:14px 0 6px;
+    background:linear-gradient(90deg,var(--blue),var(--purple),#e0a800);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-weight:800;
+  }
+  .subtitle{color:var(--ink-soft);font-size:16px;margin-bottom:10px;}
+  .layout{display:grid;grid-template-columns: 1fr 1.4fr;gap:22px;align-items:start;}
+  @media (max-width: 900px){ .layout{grid-template-columns:1fr;} }
+
+  .panel{
+    background:var(--card);border-radius:20px;padding:18px;
+    box-shadow:var(--shadow);border:1px solid rgba(123,59,255,.08);
+  }
+  .panel h2{
+    margin:0 0 10px;font-size:18px;color:var(--purple);
+    display:flex;align-items:center;gap:8px;
+  }
+  .panel h2::before{content:"📚";}
+
+  .question-box{
+    background:linear-gradient(135deg,var(--blue) 0%,var(--purple) 100%);
+    color:#fff;border-radius:16px;padding:18px;margin-bottom:14px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .question-box::after{
+    content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;
+    background:var(--yellow);opacity:.18;border-radius:50%;
+  }
+  .q-label{font-size:12px;letter-spacing:1px;opacity:.85;text-transform:uppercase;}
+  .q-text{font-size:18px;font-weight:700;margin-top:6px;line-height:1.35;}
+  .q-nav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .q-nav button{
+    flex:1;min-width:110px;border:none;border-radius:10px;padding:10px 12px;
+    font-weight:700;cursor:pointer;transition:transform .15s, box-shadow .15s;
+    background:rgba(255,255,255,.95);color:var(--purple);
+  }
+  .q-nav button:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.15);}
+  .q-nav .reveal{background:var(--yellow);color:#3a2a00;}
+  .q-nav .next{background:#fff;color:var(--blue);}
+  .q-counter{font-size:13px;opacity:.9;margin-top:8px;}
+
+  .qa-list{max-height:320px;overflow-y:auto;padding-right:6px;}
+  .qa-item{
+    border-left:4px solid var(--blue);
+    background:#f7f8ff;border-radius:10px;padding:10px 12px;margin-bottom:8px;
+    font-size:14px;
+  }
+  .qa-item .qn{font-weight:700;color:var(--purple);}
+  .qa-item .qa{color:var(--ink-soft);margin-top:2px;}
+
+  .bingo-card{
+    background:linear-gradient(180deg,#fff 0%,#fbf8ff 100%);
+    border-radius:22px;padding:16px;box-shadow:var(--shadow);
+    border:2px solid rgba(123,59,255,.15);
+  }
+  .bingo-title{
+    text-align:center;font-weight:800;letter-spacing:6px;
+    font-size:28px;margin:4px 0 12px;
+    background:linear-gradient(90deg,var(--blue),var(--purple),var(--yellow));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+  }
+  .cell{
+    aspect-ratio:1/1;border-radius:14px;
+    background:#fff;border:2px solid #e6e3ff;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:6px;font-weight:700;font-size:clamp(12px,1.6vw,16px);
+    color:var(--ink);cursor:pointer;position:relative;
+    transition:transform .18s ease, box-shadow .18s ease, background .2s, color .2s, border-color .2s;
+    user-select:none;
+    line-height:1.15;
+  }
+  .cell:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(59,91,255,.18);border-color:var(--blue-2);}
+  .cell.marked{
+    background:linear-gradient(135deg,var(--yellow) 0%,var(--yellow-2) 100%);
+    color:#3a2a00;border-color:var(--yellow);
+    animation:pop .35s ease;
+  }
+  .cell.marked::after{
+    content:"✓";position:absolute;top:4px;right:6px;font-size:12px;color:#3a2a00;opacity:.8;
+  }
+  .cell.free{
+    background:linear-gradient(135deg,var(--purple) 0%,var(--blue) 100%);
+    color:#fff;border-color:transparent;font-weight:800;
+    cursor:default;
+  }
+  .cell.free::before{content:"⭐ ";}
+  .cell.bingo-line{
+    background:linear-gradient(135deg,#ff6b6b,#ffd93b);
+    color:#fff;border-color:#ff6b6b;
+    animation:glow 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes pop{
+    0%{transform:scale(.85);}
+    60%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+  }
+  @keyframes glow{
+    from{box-shadow:0 0 8px rgba(255,107,107,.6);}
+    to{box-shadow:0 0 22px rgba(255,217,59,.9);}
+  }
+
+  .controls{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+  .btn{
+    border:none;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;
+    font-size:15px;transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--blue),var(--purple));color:#fff;box-shadow:var(--shadow);}
+  .btn-warn{background:var(--yellow);color:#3a2a00;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.15);}
+
+  .status{
+    text-align:center;margin-top:10px;font-weight:700;color:var(--purple);
+    min-height:22px;
+  }
+
+  /* Winner modal */
+  .modal{
+    position:fixed;inset:0;background:rgba(20,10,50,.55);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;z-index:50;
+    animation:fadeIn .3s ease;
+  }
+  .modal.show{display:flex;}
+  .modal-card{
+    background:#fff;border-radius:24px;padding:28px;max-width:460px;width:92%;
+    text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);
+    border:3px solid var(--yellow);animation:pop .5s ease;
+  }
+  .modal-card h2{
+    margin:0 0 8px;font-size:34px;
+    background:linear-gradient(90deg,var(--blue),var(--purple),var(--yellow));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .modal-card p{color:var(--ink-soft);margin:6px 0 18px;}
+  .trophy{font-size:64px;line-height:1;margin-bottom:6px;animation:bounce 1s ease infinite;}
+  @keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+  /* Confetti */
+  .confetti{position:fixed;top:-20px;width:10px;height:16px;opacity:.9;pointer-events:none;z-index:60;animation:fall linear forwards;}
+  @keyframes fall{
+    to{transform:translateY(110vh) rotate(720deg);}
+  }
+
+  footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">ENGLISH • WRITING SKILLS</span>
+    <h1>Opinion Essay Bingo</h1>
+    <div class="subtitle">The Opposing View Method — Learn key terms while you play!</div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT: Questions panel -->
+    <section class="panel">
+      <h2>Teacher's Questions</h2>
+
+      <div class="question-box">
+        <div class="q-label">Question <span id="qNum">1</span> of 10</div>
+        <div class="q-text" id="qText">What is an essay that expresses the writer's opinion called?</div>
+        <div class="q-nav">
+          <button class="reveal" id="revealBtn">Reveal Answer</button>
+          <button class="next" id="nextBtn">Next Question →</button>
+        </div>
+        <div class="q-counter" id="qCounter">Click "Next Question" to move through the list.</div>
+      </div>
+
+      <div id="qaList" class="qa-list"></div>
+    </section>
+
+    <!-- RIGHT: Bingo card -->
+    <section class="panel">
+      <h2>Your Bingo Card</h2>
+      <div class="bingo-card">
+        <div class="bingo-title">B I N G O</div>
+        <div class="grid" id="grid"></div>
+        <div class="controls">
+          <button class="btn btn-primary" id="restartBtn">🔄 Restart Game</button>
+          <button class="btn btn-warn" id="clearBtn">Clear Marks</button>
+        </div>
+        <div class="status" id="status">Mark the answers you hear. Get 5 in a row to win!</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>Tip: Listen carefully to each question and find the matching term on your card. Good luck! 🎓</footer>
+</div>
+
+<!-- Winner modal -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="trophy">🏆</div>
+    <h2>BINGO!</h2>
+    <p>Congratulations! You completed a line of five. You're an Opinion Essay expert!</p>
+    <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+  </div>
+</div>
+
+<script>
+  const QA = [
+    { q: "What is an essay that expresses the writer's opinion called?", a: "Opinion Essay" },
+    { q: "What is the opposite opinion called?", a: "Opposing View" },
+    { q: "What do we call the writer's main opinion?", a: "Thesis Statement" },
+    { q: "What is used to support an opinion?", a: "Supporting Reasons" },
+    { q: "What do we call the response to an opposing view?", a: "Refutation" },
+    { q: "Which word introduces an opposing idea?", a: "However" },
+    { q: "Which part introduces the topic?", a: "Introduction" },
+    { q: "Which part summarizes the main ideas?", a: "Conclusion" },
+    { q: "What makes an argument convincing?", a: "Evidence" },
+    { q: "What is another word for opposing?", a: "Contrasting" }
+  ];
+
+  const gridEl = document.getElementById('grid');
+  const statusEl = document.getElementById('status');
+  const qTextEl = document.getElementById('qText');
+  const qNumEl = document.getElementById('qNum');
+  const qCounterEl = document.getElementById('qCounter');
+  const qaListEl = document.getElementById('qaList');
+  const revealBtn = document.getElementById('revealBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const modal = document.getElementById('modal');
+  const playAgainBtn = document.getElementById('playAgainBtn');
+
+  let marked = Array(25).fill(false);
+  let currentQ = 0;
+  let answerRevealed = false;
+  let gameOver = false;
+
+  // Build a 5x5 card: 24 answers + FREE in center (index 12)
+  function buildCard(){
+    // Distribute 10 answers across 24 slots (each 2-3 times)
+    const pool = [];
+    // First pass: each answer twice = 20
+    QA.forEach(item => { pool.push(item.a); pool.push(item.a); });
+    // Need 4 more: pick 4 random answers
+    for(let i=0;i<4;i++){
+      pool.push(QA[Math.floor(Math.random()*QA.length)].a);
+    }
+    // Shuffle
+    for(let i=pool.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [pool[i],pool[j]] = [pool[j],pool[i]];
+    }
+    // Insert FREE at index 12
+    const cells = [];
+    let poolIdx = 0;
+    for(let i=0;i<25;i++){
+      if(i===12){ cells.push({text:"FREE", free:true}); }
+      else { cells.push({text:pool[poolIdx++], free:false}); }
+    }
+    return cells;
+  }
+
+  function renderCard(cells){
+    gridEl.innerHTML = '';
+    cells.forEach((c,i)=>{
+      const div = document.createElement('div');
+      div.className = 'cell' + (c.free ? ' free' : '');
+      div.textContent = c.text;
+      div.dataset.index = i;
+      if(!c.free){
+        div.addEventListener('click', ()=>toggleMark(i, div));
+      }
+      if(marked[i]) div.classList.add('marked');
+      gridEl.appendChild(div);
+    });
+  }
+
+  function toggleMark(i, el){
+    if(gameOver) return;
+    marked[i] = !marked[i];
+    el.classList.toggle('marked', marked[i]);
+    checkBingo();
+  }
+
+  // Check all 12 lines; return winning line indices or null
+  function findBingoLine(){
+    const lines = [];
+    // rows
+    for(let r=0;r<5;r++){
+      const line=[];
+      for(let c=0;c<5;c++) line.push(r*5+c);
+      lines.push(line);
+    }
+    // cols
+    for(let c=0;c<5;c++){
+      const line=[];
+      for(let r=0;r<5;r++) line.push(r*5+c);
+      lines.push(line);
+    }
+    // diagonals
+    lines.push([0,6,12,18,24]);
+    lines.push([4,8,12,16,20]);
+
+    for(const line of lines){
+      if(line.every(idx => marked[idx])) return line;
+    }
+    return null;
+  }
+
+  function checkBingo(){
+    const line = findBingoLine();
+    if(line){
+      gameOver = true;
+      // highlight winning line
+      line.forEach(idx=>{
+        const el = gridEl.children[idx];
+        if(el) el.classList.add('bingo-line');
+      });
+      statusEl.textContent = "🎉 BINGO! You got five in a row!";
+      showWinner();
+    } else {
+      const count = marked.filter(Boolean).length;
+      statusEl.textContent = `Marks: ${count} / 25 — Keep going!`;
+    }
+  }
+
+  function showWinner(){
+    modal.classList.add('show');
+    launchConfetti();
+  }
+
+  function launchConfetti(){
+    const colors = ['#3b5bff','#7b3bff','#ffd93b','#ff6b6b','#5bffb0'];
+    for(let i=0;i<90;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random()*100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.animationDuration = (2 + Math.random()*2.5) + 's';
+      c.style.animationDelay = (Math.random()*0.8) + 's';
+      c.style.transform = `rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 5500);
+    }
+  }
+
+  // Question navigation
+  function showQuestion(i){
+    currentQ = i;
+    answerRevealed = false;
+    qNumEl.textContent = (i+1);
+    qTextEl.textContent = QA[i].q;
+    qCounterEl.textContent = `Question ${i+1} of ${QA.length}`;
+    revealBtn.textContent = 'Reveal Answer';
+  }
+
+  revealBtn.addEventListener('click', ()=>{
+    if(!answerRevealed){
+      qCounterEl.textContent = `Answer: ${QA[currentQ].a}`;
+      revealBtn.textContent = 'Hide Answer';
+      answerRevealed = true;
+    } else {
+      qCounterEl.textContent = `Question ${currentQ+1} of ${QA.length}`;
+      revealBtn.textContent = 'Reveal Answer';
+      answerRevealed = false;
+    }
+  });
+
+  nextBtn.addEventListener('click', ()=>{
+    currentQ = (currentQ+1) % QA.length;
+    showQuestion(currentQ);
+  });
+
+  restartBtn.addEventListener('click', ()=>{
+    marked = Array(25).fill(false);
+    gameOver = false;
+    modal.classList.remove('show');
+    currentQ = 0;
+    showQuestion(0);
+    renderCard(buildCard());
+    statusEl.textContent = "New card! Mark the answers you hear. Get 5 in a row to win!";
+  });
+
+  clearBtn.addEventListener('click', ()=>{
+    marked = Array(25).fill(false);
+    gameOver = false;
+    modal.classList.remove('show');
+    renderCard(currentCells);
+    statusEl.textContent = "Marks cleared. Keep playing!";
+  });
+
+  playAgainBtn.addEventListener('click', ()=>{
+    restartBtn.click();
+  });
+
+  // Build QA list
+  function renderQAList(){
+    qaListEl.innerHTML = '';
+    QA.forEach((item,i)=>{
+      const d = document.createElement('div');
+      d.className = 'qa-item';
+      d.innerHTML = `<div class="qn">Q${i+1}. ${item.q}</div><div class="qa">A: ${item.a}</div>`;
+      qaListEl.appendChild(d);
+    });
+  }
+
+  let currentCells = buildCard();
+  renderCard(currentCells);
+  renderQAList();
+  showQuestion(0);
+</script>
+</body>
+</html>
